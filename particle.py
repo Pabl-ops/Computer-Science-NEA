@@ -19,16 +19,22 @@ class Particle:
 
     def applyGravity(self, gravity):
         #Multiplies gravity by mass to get the force of gravity and adds to vertical vector
-        self.force[1] += gravity[1]*self.mass
+        self.force[1] -= round(gravity*self.mass,5)
+        return self.force[1]
     
     def applyAirResistance(self, constant): #takes in constant to calculate drag
         #calculates the magnitude of the velocity and rounds it
         velocityMagnitude = round(math.sqrt(self.velocity[0]**2 + self.velocity[1]**2),4)
         #Calculating the resultant drag force
-        drag = constant * velocityMagnitude * self.radius*math.pi
+        drag = constant * (velocityMagnitude**2) * (self.radius**2)*math.pi #used formula for drag to calculate it
 
-        self.force[0] -= (self.velocity[0] / velocityMagnitude) * drag # Calculates unit vector & calculates drag horizontally
-        self.force[1] -= (self.velocity[1] / velocityMagnitude) * drag # Calculates unit vector & calculates drag vertically
+        self.force[0] -= round((self.velocity[0] / velocityMagnitude) * drag, 5) # Calculates unit vector & calculates drag horizontally
+        self.force[1] -= round((self.velocity[1] / velocityMagnitude) * drag, 5) # Calculates unit vector & calculates drag vertically
+        return drag, velocityMagnitude
+
+    def resetForces(self):
+        self.force = [0,0]
+
 
     def update(self, dt):
         pass
@@ -36,8 +42,7 @@ class Particle:
     def draw(self, screen):
         pass
 
-    def resetForces(self):
-        self.force = [0,0]
+
 
 particle = Particle(5,4,26)
 drag_coef = 0.25 
