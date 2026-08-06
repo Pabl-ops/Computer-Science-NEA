@@ -57,19 +57,4 @@ drag_coef = 0.25
 density_air = 1.225
 drag_k = drag_coef * density_air * 0.5 #Calculates a drag constant
 g = 10
-dt = 1
-t = 0
 
-while t < 10 :
-
-    print(round(particle.position[0],5), round(particle.position[1],5), 
-          round(particle.velocity[0],5), round(particle.velocity[1],5),
-          round(particle.acceleration[0],5), round(particle.acceleration[1],5))
-    particle.resetForces()
-    particle.applyGravity(g)
-    particle.applyAirResistance(drag_k)
-
-    particle.update(dt)
-
-    t += 0.5
-    time.sleep(1)
