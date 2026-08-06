@@ -1,4 +1,5 @@
 import math
+import time
 
 drag_coef = 0.25 
 density_air = 1.225
@@ -13,9 +14,9 @@ class Particle:
         self.acceleration = [0,0]
         self.force = [0,0]
         
-        self.radius = 2 # meters
+        self.radius = 0.5 # meters
         self.mass = mass
-        self.position = [100,100]
+        self.position = [0,0]
 
     def applyGravity(self, gravity):
         #Multiplies gravity by mass to get the force of gravity and adds to vertical vector
@@ -36,17 +37,39 @@ class Particle:
         self.force = [0,0]
 
 
-    def update(self, dt):
-        pass
+
+    def update(self, dt): #calculate new horizontal + vertical components and adds onto existing attribute
+        self.acceleration[0] += self.force[0] / self.mass, 
+        self.acceleration[1] += self.force[1] / self.mass,
+
+        self.velocity[0] += self.acceleration[0] * dt
+        self.velocity[1] += self.acceleration[1] * dt
+
+        self.position[0] += self.velocity[0] * dt
+        self.position[1] += self.velocity[1] * dt
 
     def draw(self, screen):
         pass
 
 
-
-particle = Particle(5,4,26)
-drag_coef = 0.25 
+particle = Particle(6,12,5)
+drag_coef = 0.25
 density_air = 1.225
-drag_k = drag_coef * density_air #Calculates a drag constant
+drag_k = drag_coef * density_air * 0.5 #Calculates a drag constant
+g = 10
+dt = 1
+t = 0
 
-print(particle.applyAirResistance(drag_k))
+while t < 10 :
+
+    print(round(particle.position[0],5), round(particle.position[1],5), 
+          round(particle.velocity[0],5), round(particle.velocity[1],5),
+          round(particle.acceleration[0],5), round(particle.acceleration[1],5))
+    particle.resetForces()
+    particle.applyGravity(g)
+    particle.applyAirResistance(drag_k)
+
+    particle.update(dt)
+
+    t += 0.5
+    time.sleep(1)
